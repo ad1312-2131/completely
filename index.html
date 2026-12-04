@@ -569,7 +569,7 @@ const products={
    {id:"green",name:"Green",bg:"#6f7d2a",photos:[["green-side","Green, side view"],["green-front","Green, front three-quarter"],["green-front-left","Green, fork and cockpit"],["green-frame","Green, frame and decals"],["green-controller","Green, controller"],["green-headlight","Green, headlight and bars"],["green-rear-wheel","Green, rear wheel"],["in-the-box","In the box"]]},
    {id:"white",name:"White",bg:"#f2f2f2",photos:[["white-side","White, side view"],["white-front","White, front three-quarter"],["white-front-right","White, fork and frame"],["white-front-left","White, cockpit and frame"],["white-frame","White, frame graphics"],["white-battery","White, battery and motor"],["white-controller","White, controller"],["white-shock","White, rear shock and tail light"],["white-dash","White, dash display"]]},
    {id:"black",name:"Black",bg:"#111113",photos:lbxDetails},
-   {id:"blue",name:"Blue",bg:"#1f4f9e",photos:[["blue-preview","Blue, side view"],...lbxDetails],note:(i)=>i===0?"Colour preview — real blue photos coming soon":"Detail shown in black"}
+   {id:"blue",name:"Blue",bg:"#1f4f9e",photos:[["blue-side","Blue, side view"],["blue-front","Blue, front three-quarter with spares"],["blue-front-right","Blue, fork and frame"],["blue-frame","Blue, frame graphics"],["blue-motor","Blue, motor"],["blue-controller","Blue, controller"],["blue-shock","Blue, rear shock"],["blue-tail","Blue, tail light and linkage"],["blue-front-wheel","Blue, front wheel and brake"],["blue-rear-wheel","Blue, rear wheel and brake"],["blue-chain","Blue, chain drive"]]}
   ],
   techLead:"The three parts that make the Light Bee X: motor, controller and battery.",
   tech:[
@@ -679,6 +679,7 @@ const products={
   rep:"This is a premium replica of the Talaria Sting R MX5, not an official Talaria product. Not road legal: off-road use only.",
   colours:[
    {id:"black",name:"Black camo",bg:"linear-gradient(135deg,#111 50%,#555 50%)",photos:[["sr-black-side","Black camo, side view"],["sr-black-front","Black camo, front three-quarter"],["sr-black-front-left","Black camo, fork and frame"],["sr-black-tank","Black camo, tank and steering head"],["sr-black-frame","Black camo, frame and motor"],["sr-black-motor","Black camo, motor"],["sr-black-controller","Black camo, controller"],["sr-throttle","Throttle and start button"],["sr-display","TFT display"],["sr-shock","Rear shock and tail light"],["sr-black-rear","Black camo, rear wheel and chain"]]},
+   {id:"blue-camo",name:"Black-blue camo",bg:"linear-gradient(135deg,#222 50%,#2a5bff 50%)",photos:[["srb-side","Black-blue camo, side view"],["srb-front","Black-blue camo, front three-quarter"],["srb-front-left","Black-blue camo, fork and frame"],["srb-front-right","Black-blue camo, front right"],["srb-frame","Black-blue camo, frame graphics"],["srb-bars","Adjustable fork tops and bars"],["srb-shock","Black-blue camo, rear shock"],["srb-rear-brake","Black-blue camo, rear wheel and brake"],["srb-chain","Black-blue camo, rear wheel and chain"]]},
    {id:"orange",name:"Orange",bg:"linear-gradient(135deg,#ff7a00 50%,#111 50%)",photos:[["sr-orange-side","Orange, side view"],["sr-orange-front","Orange, front three-quarter"],["sr-orange-frame","Orange, frame and motor"],["sr-orange-frame-left","Orange, frame left"],["sr-orange-controller","Orange, controller"],["sr-orange-peg","Orange, footpeg and bracket"],["sr-orange-rear-left","Orange, rear wheel and brake"],["sr-orange-rear","Orange, rear wheel"],["sr-throttle","Throttle and start button"],["sr-display","TFT display"],["sr-shock","Rear shock and tail light"]]}
   ],
   techLead:"Motor, controller, battery and suspension of the Sting R MX5.",
@@ -696,7 +697,7 @@ const products={
    "Power":[["Nominal voltage","72V DC"],["Maximum speed","Factory limited to 32 km/h (20 mph)"],["Torque","500 Nm"],["Rated power","5.5 kW (unrestricted)"],["Peak power","13.4 kW (unrestricted)"],["Power modes","Eco / Sport / Hyper"],["Max range","120 km at 25 km/h (75 miles at 15 mph)"]],
    "Electronics & motor":[["Battery","72V 40Ah"],["Cells","Samsung 50S 21700"],["Display","TFT: speed, battery level, voltage, odometer"],["Regenerative braking","4-level adjustment"],["Motor","DC IPM, mid-mounted, air-cooled"]],
    "Transmission":[["Drive","428-108T chain"],["Rear sprocket","48T"]],
-   "Colours":[["Available colours","Black camo, Orange"],["Road legal","No — off-road use only"]]
+   "Colours":[["Available colours","Black camo, Black-blue camo, Orange"],["Road legal","No — off-road use only"]]
   }
  },
  "stark-varg":{
@@ -800,7 +801,7 @@ const cards=[
  {key:"light-bee-x",brand:"surron",price:1000,img:"purple-side",tag:"New 2027",sub:"Premium replica · 10 kW · 50 mph · 72V 35Ah",dots:["#6f7d2a","#4b2a8f","#f2f2f2","#111113","#1f4f9e"]},
  {key:"ultra-bee",brand:"surron",price:1500,img:"ub-custom-side",tag:"New 2026",sub:"Premium replica · 24.5 kW Turbo · 59 mph · 74V 60Ah",dots:["#111113","linear-gradient(135deg,#29c6ff,#b84dff,#ff4fa3)","linear-gradient(135deg,#f2c400 50%,#111 50%)","linear-gradient(135deg,#7b2cff,#ff2fb3)","linear-gradient(135deg,#2a5bff 33%,#a238ff 33% 66%,#555 66%)"]},
  {key:"talaria-xxx",brand:"talaria",price:1000,img:"tx-side",tag:"New 2026",sub:"Premium replica · IPM motor · 60V 40Ah · 125 lb",dots:["#111113"]},
- {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
+ {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#222 50%,#2a5bff 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
  {key:"eride-pro-sr",brand:"eridepro",price:1500,img:"er-side",tag:"New 2026",sub:"Premium replica · 25 kW peak · 70 mph · 72V 50Ah",dots:["#8a2be2"]},
  {key:"stark-varg",brand:"stark",price:2500,img:"sv-bg-side",tag:"Top of the range",sub:"Premium replica · up to 60 kW · 938 Nm at the wheel · 7.2 kWh",dots:["linear-gradient(135deg,#111 50%,#e0a200 50%)","linear-gradient(135deg,#f2f2f2 50%,#ff6a00 50%)","#d81f1f","#7d8487"]}
 ];
