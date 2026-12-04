@@ -576,6 +576,7 @@ const products={
   colours:[
    {id:"purple",name:"Purple",bg:"#4b2a8f",photos:[["purple-side","Purple, side view"],["purple-front","Purple, front three-quarter"],["purple-front-left","Purple, fork and cockpit"],["purple-frame-left","Purple, frame left"],["purple-frame-right","Purple, frame right"],["purple-controller","Purple, controller"],["purple-cockpit","Purple, cockpit"],["purple-tail","Purple, tail light and shock"],["purple-rear-brake","Purple, rear brake"],["purple-chain","Purple, chain drive"],["in-the-box","In the box"]]},
    {id:"green",name:"Green",bg:"#6f7d2a",photos:[["green-side","Green, side view"],["green-front","Green, front three-quarter"],["green-front-left","Green, fork and cockpit"],["green-frame","Green, frame and decals"],["green-controller","Green, controller"],["green-headlight","Green, headlight and bars"],["green-rear-wheel","Green, rear wheel"],["in-the-box","In the box"]]},
+   {id:"white",name:"White",bg:"#f2f2f2",photos:[["white-side","White, side view"],["white-front","White, front three-quarter"],["white-front-right","White, fork and frame"],["white-front-left","White, cockpit and frame"],["white-frame","White, frame graphics"],["white-battery","White, battery and motor"],["white-controller","White, controller"],["white-shock","White, rear shock and tail light"],["white-dash","White, dash display"]]},
    {id:"black",name:"Black",bg:"#111113",photos:lbxDetails},
    {id:"blue",name:"Blue",bg:"#1f4f9e",photos:[["blue-preview","Blue, side view"],...lbxDetails],note:(i)=>i===0?"Colour preview — real blue photos coming soon":"Detail shown in black"}
   ],
@@ -593,7 +594,7 @@ const products={
    "Performance":[["Top speed","50 mph"],["Maximum range","Up to 46.6 miles at 24.9 mph"],["Charge time (20–80%)","2.15 hours"],["0–19 mph","1.29 seconds"],["0–31 mph","2.5 seconds"]],
    "Frame & tyres":[["Front tyre","70/100-19 off-road"],["Rear tyre","3.00-18 off-road"],["Front wheel","19-inch"],["Rear wheel","18-inch"],["Frame","Forged aluminium alloy double-cradle"],["Swingarm","Forged aluminium alloy"]],
    "Safety & assist":[["Road legal","No — off-road use only"],["Energy recovery","5 adjustable levels"],["Sur-Ron wheelie control","2 adjustable levels"],["Electronic auto-parking","Yes"],["App connectivity","Sur-Ron app via T-Box"],["Tilt protection","Electronic gyroscope"],["Brake override protection","Yes"],["Side-stand protection","Yes"],["Emergency brake flash","Yes"],["Electrical protection","High/low temperature, high/low voltage and overcurrent protection"]],
-   "Colours":[["Available colours","Purple, Green, Black, Blue"]]
+   "Colours":[["Available colours","Purple, Green, White, Black, Blue"]]
   }
  },
  "ultra-bee":{
@@ -805,7 +806,7 @@ $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("all").onclick=()=>{showAll=!showAll;renderSpec()};
 const brands={surron:"Sur-Ron",talaria:"Talaria",eridepro:"E Ride Pro",stark:"Stark"};
 const cards=[
- {key:"light-bee-x",brand:"surron",price:1000,img:"purple-side",tag:"New 2027",sub:"Premium replica · 10 kW · 50 mph · 72V 35Ah",dots:["#6f7d2a","#4b2a8f","#111113","#1f4f9e"]},
+ {key:"light-bee-x",brand:"surron",price:1000,img:"purple-side",tag:"New 2027",sub:"Premium replica · 10 kW · 50 mph · 72V 35Ah",dots:["#6f7d2a","#4b2a8f","#f2f2f2","#111113","#1f4f9e"]},
  {key:"ultra-bee",brand:"surron",price:1500,img:"ub-custom-side",tag:"New 2026",sub:"Premium replica · 24.5 kW Turbo · 59 mph · 74V 60Ah",dots:["#111113","linear-gradient(135deg,#29c6ff,#b84dff,#ff4fa3)","linear-gradient(135deg,#f2c400 50%,#111 50%)","linear-gradient(135deg,#7b2cff,#ff2fb3)","linear-gradient(135deg,#2a5bff 33%,#a238ff 33% 66%,#555 66%)"]},
  {key:"talaria-xxx",brand:"talaria",price:1000,img:"tx-side",tag:"New 2026",sub:"Premium replica · IPM motor · 60V 40Ah · 125 lb",dots:["#111113"]},
  {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
