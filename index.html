@@ -136,64 +136,23 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 </div></div>
 
 <style>
-.brands{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
-.brands a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:600;color:#d4d4d8}
-.brands a:hover{border-color:var(--red);color:#fff}
-.bh{display:flex;align-items:baseline;gap:12px;margin-top:40px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.bh h3{font-size:28px}.bh span{color:var(--mute);font-size:14px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.more{display:flex;justify-content:center;margin-top:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.filters button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;color:#d4d4d8;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.filters button span{font-size:13px;color:var(--mute)}
+.filters button:hover{border-color:#fff;color:#fff}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.filters button[aria-pressed=true] span{color:#ffd6d6}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:15px}
+.tools label{display:flex;align-items:center;gap:10px}
+.tools select{min-height:44px}
 </style>
-<section class="band" id="ebikes">
+<section class="band" id="featured">
   <div class="wrap">
-    <h2>E-bikes</h2>
-    <div class="brands"><a href="#surron">Sur-Ron</a><a href="#talaria">Talaria</a><a href="#eridepro">E Ride Pro</a><a href="#stark">Stark</a></div>
-    <div class="bh" id="surron"><h3>Sur-Ron</h3><span>2 models</span></div>
-    <div class="grid">
-      <a class="card" href="#light-bee-x">
-        <div class="ph"><img src="img/purple-side.jpg" alt="Purple Sur-Ron Light Bee X 2027 in front of the Completely Motorbikes sign"><span class="tag">New 2027</span></div>
-        <div class="body"><h3>Sur-Ron Light Bee X 2027</h3><span class="m">Premium replica · 10 kW · 50 mph · 72V 35Ah</span>
-        <div class="row"><span class="p">£1,000</span><span class="dots"><i style="background:#6f7d2a"></i><i style="background:#4b2a8f"></i><i style="background:#111113"></i><i style="background:#1f4f9e"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-      <a class="card" href="#ultra-bee">
-        <div class="ph"><img src="img/ub-custom-side.jpg" alt="Sur-Ron Ultra Bee 2026 with custom decals in front of the Completely Motorbikes sign"><span class="tag">New 2026</span></div>
-        <div class="body"><h3>Sur-Ron Ultra Bee 2026</h3><span class="m">Premium replica · 24.5 kW Turbo · 59 mph · 74V 60Ah</span>
-        <div class="row"><span class="p">£1,500</span><span class="dots"><i style="background:#111113"></i><i style="background:linear-gradient(135deg,#29c6ff,#b84dff,#ff4fa3)"></i><i style="background:linear-gradient(135deg,#f2c400 50%,#111 50%)"></i><i style="background:linear-gradient(135deg,#7b2cff,#ff2fb3)"></i><i style="background:linear-gradient(135deg,#2a5bff 33%,#a238ff 33% 66%,#555 66%)"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-    </div>
-    <div class="bh" id="talaria"><h3>Talaria</h3><span>2 models</span></div>
-    <div class="grid">
-      <a class="card" href="#talaria-xxx">
-        <div class="ph"><img src="img/tx-side.jpg" alt="Black Talaria XXX 2026 in front of the Completely Motorbikes sign"><span class="tag">New 2026</span></div>
-        <div class="body"><h3>Talaria XXX 2026</h3><span class="m">Premium replica · IPM motor · 60V 40Ah · 125 lb</span>
-        <div class="row"><span class="p">£1,000</span><span class="dots"><i style="background:#111113"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-      <a class="card" href="#sting-r-mx5">
-        <div class="ph"><img src="img/sr-black-side.jpg" alt="Black Talaria Sting R MX5 in front of the Completely Motorbikes sign"><span class="tag">New</span></div>
-        <div class="body"><h3>Talaria Sting R MX5</h3><span class="m">Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah</span>
-        <div class="row"><span class="p">£1,300</span><span class="dots"><i style="background:linear-gradient(135deg,#111 50%,#555 50%)"></i><i style="background:linear-gradient(135deg,#ff7a00 50%,#111 50%)"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-    </div>
-    <div class="bh" id="eridepro"><h3>E Ride Pro</h3><span>1 model</span></div>
-    <div class="grid">
-      <a class="card" href="#eride-pro-sr">
-        <div class="ph"><img src="img/er-side.jpg" alt="Purple E Ride Pro SR 2026 in front of the Completely Motorbikes sign"><span class="tag">New 2026</span></div>
-        <div class="body"><h3>E Ride Pro SR 2026</h3><span class="m">Premium replica · 25 kW peak · 70 mph · 72V 50Ah</span>
-        <div class="row"><span class="p">£1,500</span><span class="dots"><i style="background:#8a2be2"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-    </div>
-    <div class="bh" id="stark"><h3>Stark</h3><span>1 model</span></div>
-    <div class="grid">
-      <a class="card" href="#stark-varg">
-        <div class="ph"><img src="img/sv-bg-side.jpg" alt="Black and gold Stark Varg in front of the Completely Motorbikes sign"><span class="tag">Top of the range</span></div>
-        <div class="body"><h3>Stark Varg</h3><span class="m">Premium replica · up to 60 kW · 938 Nm at the wheel · 7.2 kWh</span>
-        <div class="row"><span class="p">£2,500</span><span class="dots"><i style="background:linear-gradient(135deg,#111 50%,#e0a200 50%)"></i><i style="background:linear-gradient(135deg,#f2f2f2 50%,#ff6a00 50%)"></i><i style="background:#d81f1f"></i><i style="background:#7d8487"></i></span></div>
-        <span class="go">View bike →</span></div>
-      </a>
-    </div>
+    <div class="shead"><h2>E-bikes</h2></div>
+    <div class="grid" id="featgrid"></div>
+    <div class="more"><a class="btn" href="#ebikes" id="morebtn">See all e-bikes</a></div>
   </div>
 </section>
 <section class="band" id="gas-bikes" style="background:#0e0e10">
@@ -274,6 +233,18 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
   </div>
 </section>
 </main>
+
+<div id="v-ebikes" hidden>
+<section class="band" id="ebikes" style="padding-top:clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <h2>All e-bikes</h2>
+    <p class="lead">Premium replicas with a 12-month warranty, shipped worldwide. Filter by brand or sort by price.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by brand"></div>
+    <div class="tools"><span id="count"></span><label for="sort">Sort by <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+    <div class="grid" id="allgrid"></div>
+  </div>
+</section>
+</div>
 
 <div id="v-product" hidden>
 <style>
@@ -818,8 +789,35 @@ $("minus").onclick=()=>setQ(qty-1);$("plus").onclick=()=>setQ(qty+1);
 $("order").addEventListener("click",()=>{$("fb").value=P.name;setColourOptions();$("fc").value=cur.name;$("fq").value=qty});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.textContent;showAll=false;renderSpec()});
 $("all").onclick=()=>{showAll=!showAll;renderSpec()};
+const brands={surron:"Sur-Ron",talaria:"Talaria",eridepro:"E Ride Pro",stark:"Stark"};
+const cards=[
+ {key:"light-bee-x",brand:"surron",price:1000,img:"purple-side",tag:"New 2027",sub:"Premium replica · 10 kW · 50 mph · 72V 35Ah",dots:["#6f7d2a","#4b2a8f","#111113","#1f4f9e"]},
+ {key:"ultra-bee",brand:"surron",price:1500,img:"ub-custom-side",tag:"New 2026",sub:"Premium replica · 24.5 kW Turbo · 59 mph · 74V 60Ah",dots:["#111113","linear-gradient(135deg,#29c6ff,#b84dff,#ff4fa3)","linear-gradient(135deg,#f2c400 50%,#111 50%)","linear-gradient(135deg,#7b2cff,#ff2fb3)","linear-gradient(135deg,#2a5bff 33%,#a238ff 33% 66%,#555 66%)"]},
+ {key:"talaria-xxx",brand:"talaria",price:1000,img:"tx-side",tag:"New 2026",sub:"Premium replica · IPM motor · 60V 40Ah · 125 lb",dots:["#111113"]},
+ {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
+ {key:"eride-pro-sr",brand:"eridepro",price:1500,img:"er-side",tag:"New 2026",sub:"Premium replica · 25 kW peak · 70 mph · 72V 50Ah",dots:["#8a2be2"]},
+ {key:"stark-varg",brand:"stark",price:2500,img:"sv-bg-side",tag:"Top of the range",sub:"Premium replica · up to 60 kW · 938 Nm at the wheel · 7.2 kWh",dots:["linear-gradient(135deg,#111 50%,#e0a200 50%)","linear-gradient(135deg,#f2f2f2 50%,#ff6a00 50%)","#d81f1f","#7d8487"]}
+];
+const featured=["ultra-bee","stark-varg","light-bee-x"];
+const card=c=>{const p=products[c.key];return `<a class="card" href="#${c.key}"><div class="ph"><img src="img/${c.img}.jpg" alt="${esc(p.name)} in front of the Completely Motorbikes sign" loading="lazy"><span class="tag">${esc(c.tag)}</span></div><div class="body"><span class="m" style="font-weight:700;color:var(--red)">${esc(brands[c.brand])}</span><h3>${esc(p.name)}</h3><span class="m">${esc(c.sub)}</span><div class="row"><span class="p">${esc(p.price)}</span><span class="dots">${c.dots.map(d=>`<i style="background:${d}"></i>`).join("")}</span></div><span class="go">View bike →</span></div></a>`};
+$("featgrid").innerHTML=featured.map(k=>card(cards.find(c=>c.key===k))).join("");
+$("morebtn").textContent=`See all ${cards.length} e-bikes`;
+let brandF="all";
+$("filters").innerHTML=[["all","All"],...Object.entries(brands)].map(([k,n])=>`<button data-b="${k}" aria-pressed="false">${n} <span>${k==="all"?cards.length:cards.filter(c=>c.brand===k).length}</span></button>`).join("");
+function renderAll(){
+  let L=cards.filter(c=>brandF==="all"||c.brand===brandF);
+  const sv=$("sort").value;
+  if(sv==="low")L=[...L].sort((a,b)=>a.price-b.price);
+  if(sv==="high")L=[...L].sort((a,b)=>b.price-a.price);
+  $("allgrid").innerHTML=L.map(card).join("");
+  $("count").textContent=`${L.length} ${L.length===1?"bike":"bikes"}${brandF==="all"?"":" from "+brands[brandF]}`;
+  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===brandF));
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;location.hash=b.dataset.b==="all"?"#ebikes":"#"+b.dataset.b});
+$("sort").addEventListener("change",()=>{try{localStorage.setItem("cm-sort",$("sort").value)}catch(e){};renderAll()});
+try{const v=localStorage.getItem("cm-sort");if(v)$("sort").value=v}catch(e){}
 const pages=["about","support","terms"];
-const views=["v-home","v-product","v-about","v-support","v-terms"];
+const views=["v-home","v-ebikes","v-product","v-about","v-support","v-terms"];
 const menu=$("menu"),burger=$("burger");
 function closeAll(){document.querySelectorAll(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})}
 function setMenu(o){menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu");if(!o)closeAll()}
@@ -843,6 +841,7 @@ function route(){
   markCurrent(key);
   if(products[key]){showView("v-product");load(key);document.title=products[key].name.replace("Sur-Ron ","")+" · Completely Motorbikes";window.scrollTo(0,0);return}
   setColourOptions();
+  if(key==="ebikes"||brands[key]){brandF=brands[key]?key:"all";renderAll();showView("v-ebikes");document.title=(brands[key]?brands[key]+" e-bikes":"E-bikes")+" · Completely Motorbikes";window.scrollTo(0,0);return}
   if(pages.includes(key)){showView("v-"+key);document.title={about:"About us",support:"Support",terms:"Terms & conditions"}[key]+" · Completely Motorbikes";window.scrollTo(0,0);return}
   document.title="Completely Motorbikes";
   if(key==="order"){if(!$("v-product").hidden&&P){$("fb").value=P.name;setColourOptions();$("fc").value=cur.name;$("fq").value=qty}$("contact").scrollIntoView({behavior:"smooth"});return}
