@@ -60,7 +60,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded=true] i:nth-child(2){opacity:0}
 .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(min-width:901px){.dd:hover .sub{display:grid;gap:2px}.dd:hover .sub.wide{gap:8px}.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}}
+@media(min-width:901px){.sub.wide{left:auto;right:0;min-width:600px}.dd:hover .sub{display:grid;gap:2px}.dd:hover .sub.wide{gap:8px}.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}}
 @media(max-width:900px){
  .burger{display:block}
  .menu{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 14px;max-height:calc(100vh - 80px);overflow-y:auto}
@@ -70,22 +70,113 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
  .logo b{font-size:21px}.logo img{height:34px}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ic{width:19px;height:19px;flex:none;color:var(--red)}
+.menu>a .ic,.ddb .ic{opacity:.95}
+.si{width:20px;height:20px;flex:none;color:var(--red)}
+.sub a{justify-content:flex-start}
+.sub a span{flex:1}
+.sub a .nm{flex:1}
+.th{width:60px;height:40px;border-radius:8px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.menu .mo,.dhead,.dfoot,.scrim{display:none}
+.tabbar,.buybar{display:none}
+@media(max-width:900px){
+ .nav{backdrop-filter:none;background:#0b0b0c}
+ .burger{display:block}
+ .menu{display:flex;position:fixed;top:0;right:0;bottom:0;width:min(88vw,380px);z-index:60;background:#0f0f11;border-left:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:0 0 calc(16px + env(safe-area-inset-bottom));max-height:none;overflow-y:auto;transform:translateX(100%);transition:transform .28s ease;box-shadow:-20px 0 50px rgba(0,0,0,.6);animation:none}
+ .menu.open{transform:none;animation:none}
+ .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+ .scrim.on{opacity:1;pointer-events:auto}
+ .dhead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0f0f11;z-index:1}
+ .dhead span{font:700 22px "Zilla Slab",serif}
+ .dclose{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;display:grid;place-items:center;cursor:pointer}
+ .dclose .ic{color:#fff;width:22px;height:22px}
+ .menu .mo{display:flex}
+ .menu>a,.ddb{width:100%;justify-content:flex-start;gap:14px;font-size:17px;min-height:58px;padding:0 20px;border-bottom:1px solid var(--line);border-radius:0;color:#f4f4f5}
+ .ddb .chev{margin-left:auto}
+ .menu>a .ic,.ddb .ic{width:22px;height:22px}
+ .menu a[aria-current=page],.ddb.cur{box-shadow:inset 3px 0 0 var(--red);background:var(--panel)}
+ .sub,.sub.wide{position:static;min-width:0;box-shadow:none;border:0;border-radius:0;background:#141416;grid-template-columns:1fr;margin:0;padding:6px 10px 10px}
+ .sub a{min-height:54px;font-size:16px}
+ .sub .gh{min-height:34px;padding:10px 12px 2px;text-transform:none}
+ .dfoot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:18px 16px 0;margin-top:auto}
+ .dbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+ .dbtn .ic{width:22px;height:22px}
+ .dbtn.wa2{background:#1fa855;border-color:#1fa855}.dbtn.wa2 .ic{color:#fff}
+ .dfoot p{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,15,17,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;background:none;border:0;color:var(--mute);font:600 12px Montserrat,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .tabbar .ic{width:23px;height:23px;color:currentColor}
+ .tabbar a[aria-current=page]{color:#fff}
+ .tabbar a[aria-current=page] .ic{color:var(--red)}
+ .tabbar .tbwa{color:#fff}
+ .tabbar .tbwa b{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#1fa855;border:4px solid #0b0b0c;box-shadow:0 6px 18px rgba(31,168,85,.45)}
+ .tabbar .tbwa .ic{color:#fff;width:26px;height:26px}
+ body.on-product .tabbar{display:none}
+ body.on-product .buybar:not([hidden]){display:flex}
+ .buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,15,17,.97);border-top:1px solid var(--line)}
+ .bbinfo{flex:1;min-width:0;display:grid}
+ .bbinfo small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bbinfo b{font:700 20px "Zilla Slab",serif}
+ .bbcall{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel);flex:none}
+ .bbcall .ic{width:22px;height:22px}
+ .bbwa{width:auto!important;margin:0!important;padding:0 18px;flex:none}
+ .bbwa .ic{color:#fff;margin-right:8px}
+ body.locked{overflow:hidden}
+}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h6l3.5 6.5M9 10 7.5 6.5H5M15 10l-1.5-3.5H16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h10L20 8H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H14v-6h-4v6H3z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></symbol>
+</defs></svg>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#home" aria-label="Completely Motorbikes home"><img src="img/cm-mark.png" alt=""><span><b>Completely</b><i>Motorbikes</i></span></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <div class="scrim" id="scrim" hidden></div>
   <nav class="menu" id="menu" aria-label="Main">
-    <div class="dd" data-sec="ebikes"><button class="ddb" aria-expanded="false">E-bikes <span class="chev"></span></button>
+    <div class="dhead"><span>Menu</span><button class="dclose" id="dclose" aria-label="Close menu"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="dd" data-sec="ebikes"><button class="ddb" aria-expanded="false"><svg class="ic"><use href="#i-bike"/></svg><span class="lbl">E-bikes</span><span class="chev"></span></button>
       <div class="sub wide">
-        <div><a class="gh" href="#surron">Sur-Ron</a><a href="#light-bee-x">Light Bee X 2027 <small>£1,000</small></a><a href="#ultra-bee">Ultra Bee 2026 <small>£1,500</small></a><a href="#hyper-bee">Hyper Bee 2026 <small>£700</small></a></div>
-        <div><a class="gh" href="#talaria">Talaria</a><a href="#talaria-xxx">Talaria XXX 2026 <small>£1,000</small></a><a href="#sting-r-mx5">Talaria Sting R MX5 <small>£1,300</small></a><a class="gh" href="#stark">Stark</a><a href="#stark-varg">Stark Varg <small>£2,500</small></a><a class="gh" href="#eridepro">E Ride Pro</a><a href="#eride-pro-sr">E Ride Pro SR 2026 <small>£1,500</small></a><a href="#eride-pro-ss">E Ride Pro SS 2.0 <small>£1,200</small></a></div>
+        <div><a class="gh" href="#surron">Sur-Ron</a><a href="#light-bee-x"><img class="th" src="img/t-purple-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Light Bee X 2027</span> <small>£1,000</small></a><a href="#ultra-bee"><img class="th" src="img/t-ub-custom-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Ultra Bee 2026</span> <small>£1,500</small></a><a href="#hyper-bee"><img class="th" src="img/t-hb-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Hyper Bee 2026</span> <small>£700</small></a></div>
+        <div><a class="gh" href="#talaria">Talaria</a><a href="#talaria-xxx"><img class="th" src="img/t-tx-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Talaria XXX 2026</span> <small>£1,000</small></a><a href="#sting-r-mx5"><img class="th" src="img/t-sr-black-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Talaria Sting R MX5</span> <small>£1,300</small></a><a class="gh" href="#stark">Stark</a><a href="#stark-varg"><img class="th" src="img/t-svs-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">Stark Varg</span> <small>£2,500</small></a><a class="gh" href="#eridepro">E Ride Pro</a><a href="#eride-pro-sr"><img class="th" src="img/t-er-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">E Ride Pro SR 2026</span> <small>£1,500</small></a><a href="#eride-pro-ss"><img class="th" src="img/t-ss-side.jpg" alt="" loading="lazy" width="60" height="40"><span class="nm">E Ride Pro SS 2.0</span> <small>£1,200</small></a></div>
         <a class="all" href="#ebikes">See all e-bikes →</a>
       </div></div>
-    <a href="#about">About us</a>
-    <div class="dd" data-sec="support"><button class="ddb" aria-expanded="false">Support <span class="chev"></span></button>
-      <div class="sub"><a href="#support">Help &amp; warranty</a><a href="#terms">Terms &amp; conditions</a><a href="#order">Order or ask a question</a></div></div>
+    <a href="#about"><svg class="ic"><use href="#i-info"/></svg><span class="lbl">About us</span></a>
+    <a href="#reviews" class="mo"><svg class="ic"><use href="#i-star"/></svg><span class="lbl">Reviews</span></a>
+    <div class="dd" data-sec="support"><button class="ddb" aria-expanded="false"><svg class="ic"><use href="#i-help"/></svg><span class="lbl">Support</span><span class="chev"></span></button>
+      <div class="sub"><a href="#support"><svg class="si"><use href="#i-shield"/></svg><span>Help &amp; warranty</span></a><a href="#terms"><svg class="si"><use href="#i-doc"/></svg><span>Terms &amp; conditions</span></a><a href="#order"><svg class="si"><use href="#i-cart"/></svg><span>Order or ask a question</span></a><a href="#visit"><svg class="si"><use href="#i-pin"/></svg><span>Visit the showroom</span></a></div></div>
+    <div class="dfoot">
+      <a class="dbtn wa2" href="https://wa.me/447307392952" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="dbtn" href="tel:+447307392952"><svg class="ic"><use href="#i-phone"/></svg>Call</a>
+      <a class="dbtn" href="mailto:completely@completelymotorbikes.uk"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
+      <p>52 Sidbury, Worcester WR1 2HZ</p>
+    </div>
   </nav>
 </div></header>
+<nav class="tabbar" id="tabbar" aria-label="Quick links">
+  <a href="#home" data-t="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#ebikes" data-t="ebikes"><svg class="ic"><use href="#i-bike"/></svg><span>E-bikes</span></a>
+  <a class="tbwa" href="https://wa.me/447307392952" target="_blank" rel="noopener"><b><svg class="ic"><use href="#i-wa"/></svg></b><span>WhatsApp</span></a>
+  <a href="tel:+447307392952"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
+  <button type="button" id="tbmenu"><svg class="ic"><use href="#i-menu"/></svg><span>Menu</span></button>
+</nav>
+<div class="buybar" id="buybar" hidden>
+  <div class="bbinfo"><small id="bbname"></small><b id="bbprice"></b></div>
+  <a class="bbcall" href="tel:+447307392952" aria-label="Call us"><svg class="ic"><use href="#i-phone"/></svg></a>
+  <a class="btn wa bbwa" id="bbwa" href="https://wa.me/447307392952" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
 
 <main id="v-home">
 <style>
@@ -809,7 +900,7 @@ function show(i){
   [...$("thumbs").children].forEach((b,j)=>b.setAttribute("aria-current",j===idx));
   $("thumbs").children[idx]?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function setWA(){if(!P||!cur)return;$("order").href="https://wa.me/447307392952?text="+encodeURIComponent(`Hi Completely Motorbikes, I'm interested in the ${P.name} in ${cur.name} (${P.price})${qty>1?", quantity "+qty:""}. Is it available?`)}
+function setWA(){if(!P||!cur)return;$("bbname").textContent=P.name+" · "+cur.name;$("bbprice").textContent=P.price;$("bbwa").href=$("order").href="https://wa.me/447307392952?text="+encodeURIComponent(`Hi Completely Motorbikes, I'm interested in the ${P.name} in ${cur.name} (${P.price})${qty>1?", quantity "+qty:""}. Is it available?`)}
 function pick(c){
   cur=c;$("cname").textContent=c.name;setWA();
   [...$("sw").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===c.id));
@@ -898,22 +989,27 @@ const pages=["about","support","terms"];
 const views=["v-home","v-ebikes","v-product","v-about","v-support","v-terms"];
 const menu=$("menu"),burger=$("burger");
 function closeAll(){document.querySelectorAll(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})}
-function setMenu(o){menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu");if(!o)closeAll()}
+const scrim=$("scrim");
+function setMenu(o){menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu");scrim.hidden=false;scrim.classList.toggle("on",o);document.body.classList.toggle("locked",o&&matchMedia("(max-width:900px)").matches);if(!o)closeAll()}
+$("dclose").addEventListener("click",()=>setMenu(false));scrim.addEventListener("click",()=>setMenu(false));
+$("tbmenu").addEventListener("click",e=>{e.stopPropagation();setMenu(!menu.classList.contains("open"))});
 burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 menu.addEventListener("click",e=>{
   const b=e.target.closest(".ddb");
   if(b){const d=b.parentElement,o=!d.classList.contains("open");closeAll();d.classList.toggle("open",o);b.setAttribute("aria-expanded",o);return}
   if(e.target.closest("a")){setMenu(false)}
 });
-document.addEventListener("click",e=>{if(!e.target.closest(".nav"))setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest(".nav")&&!e.target.closest("#tbmenu"))setMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 function markCurrent(key){
+  const tk=(!key||key==="home")?"home":(["ebikes","surron","talaria","eridepro","stark"].includes(key)?"ebikes":"");
+  document.querySelectorAll("#tabbar [data-t]").forEach(a=>{if(a.dataset.t===tk)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   menu.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")==="#"+key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const eb=["ebikes","surron","talaria","eridepro","stark",...Object.keys(products)].includes(key),sp=["support","terms","order"].includes(key);
   menu.querySelector('[data-sec=ebikes] .ddb').classList.toggle("cur",eb);
   menu.querySelector('[data-sec=support] .ddb').classList.toggle("cur",sp);
 }
-function showView(v){views.forEach(id=>$(id).hidden=id!==v)}
+function showView(v){views.forEach(id=>$(id).hidden=id!==v);document.body.classList.toggle("on-product",v==="v-product");$("buybar").hidden=v!=="v-product"}
 function route(){
   const key=location.hash.slice(1);
   markCurrent(key);
