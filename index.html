@@ -526,10 +526,12 @@ textarea{min-height:110px;resize:vertical}
       <label>Colour<select id="fc"></select></label>
       <label>Quantity<input id="fq" type="number" min="1" value="1"></label>
       <label class="full">Message<textarea id="fm" placeholder="Delivery town, questions, trade-in…"></textarea></label>
-      <div class="full"><button class="btn" type="submit">Prepare my order</button></div>
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <div class="full"><button class="btn" type="submit" id="sendbtn">Send my order request</button></div>
     </form>
     <div class="out" id="out" aria-live="polite">
-      <b>Your order request is ready</b>
+      <b id="outtitle">Your order request is ready</b>
+      <p id="outmsg" style="margin:6px 0 0;color:#d4d4d8"></p>
       <pre id="summary"></pre>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" id="sendwa" href="https://wa.me/447307392952" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" style="margin-right:8px;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Send on WhatsApp</a><button class="btn ghost" id="copy" type="button">Copy order details</button></div>
       <p class="small">Or call us on <a href="tel:+447307392952" style="color:#fff">+44 7307 392952</a>, or bring it to the showroom.</p>
@@ -936,10 +938,29 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!
   let timer=setInterval(()=>{if(!$("v-home").hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&reviews.length>1)go(cur()+1)},5000);
   box.addEventListener("pointerdown",()=>clearInterval(timer),{once:true});
 }
-$("form").addEventListener("submit",e=>{
+$("form").addEventListener("submit",async e=>{
   e.preventDefault();
   const t=[`Order request — Completely Motorbikes`,`Bike: ${$("fb").value}`,`Colour: ${$("fc").value}`,`Quantity: ${$("fq").value}`,`Name: ${$("fn").value}`,`Phone: ${$("fp").value}`,$("fe").value?`Email: ${$("fe").value}`:"",$("fm").value?`Message: ${$("fm").value}`:""].filter(Boolean).join("\n");
-  $("summary").textContent=t;$("sendwa").href="https://wa.me/447307392952?text="+encodeURIComponent(t);$("out").style.display="block";$("out").scrollIntoView({block:"nearest"});
+  $("summary").textContent=t;$("sendwa").href="https://wa.me/447307392952?text="+encodeURIComponent(t);
+  const btn=$("sendbtn");btn.disabled=true;btn.textContent="Sending…";
+  let ok=false;
+  if(!$("botcheck").checked){
+    try{
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
+        access_key:"1920c48f-dd47-4a72-9e4b-8ade0298ff33",
+        subject:`New lead: ${$("fb").value} (${$("fc").value}) — ${$("fn").value}`,
+        from_name:"Completely Motorbikes website",
+        name:$("fn").value,phone:$("fp").value,email:$("fe").value||"Not given",
+        bike:$("fb").value,colour:$("fc").value,quantity:$("fq").value,message:$("fm").value||"—",
+        replyto:$("fe").value||undefined
+      })});
+      const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;
+    }catch(err){ok=false}
+  }
+  btn.disabled=false;btn.textContent="Send my order request";
+  if(ok){$("outtitle").textContent="Thanks, we've got your request";$("outmsg").textContent="We'll contact you shortly to confirm stock and delivery. Want a faster reply? Send it on WhatsApp too.";$("form").reset();setColourOptions()}
+  else{$("outtitle").textContent="Your order request is ready";$("outmsg").textContent="We couldn't send it automatically. Please send it to us on WhatsApp below."}
+  $("out").style.display="block";$("out").scrollIntoView({block:"nearest"});
 });
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("summary").textContent);$("copy").textContent="Copied"}catch(err){$("copy").textContent="Select the text above to copy"}});
 }
