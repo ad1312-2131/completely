@@ -77,7 +77,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   <nav class="menu" id="menu" aria-label="Main">
     <div class="dd" data-sec="ebikes"><button class="ddb" aria-expanded="false">E-bikes <span class="chev"></span></button>
       <div class="sub wide">
-        <div><a class="gh" href="#surron">Sur-Ron</a><a href="#light-bee-x">Light Bee X 2027 <small>£1,000</small></a><a href="#ultra-bee">Ultra Bee 2026 <small>£1,500</small></a></div>
+        <div><a class="gh" href="#surron">Sur-Ron</a><a href="#light-bee-x">Light Bee X 2027 <small>£1,000</small></a><a href="#ultra-bee">Ultra Bee 2026 <small>£1,500</small></a><a href="#hyper-bee">Hyper Bee 2026 <small>£700</small></a></div>
         <div><a class="gh" href="#talaria">Talaria</a><a href="#talaria-xxx">Talaria XXX 2026 <small>£1,000</small></a><a href="#sting-r-mx5">Talaria Sting R MX5 <small>£1,300</small></a><a class="gh" href="#stark">Stark</a><a href="#stark-varg">Stark Varg <small>£2,500</small></a><a class="gh" href="#eridepro">E Ride Pro</a><a href="#eride-pro-sr">E Ride Pro SR 2026 <small>£1,500</small></a><a href="#eride-pro-ss">E Ride Pro SS 2.0 <small>£1,200</small></a></div>
         <a class="all" href="#ebikes">See all e-bikes →</a>
       </div></div>
@@ -522,7 +522,7 @@ textarea{min-height:110px;resize:vertical}
       <label>Name<input id="fn" required autocomplete="name"></label>
       <label>Phone<input id="fp" type="tel" required autocomplete="tel"></label>
       <label>Email<input id="fe" type="email" autocomplete="email"></label>
-      <label>Bike<select id="fb"><option>Sur-Ron Light Bee X 2027</option><option>Sur-Ron Ultra Bee 2026</option><option>Talaria XXX 2026</option><option>Talaria Sting R MX5</option><option>E Ride Pro SR 2026</option><option>E Ride Pro SS 2.0</option><option>Stark Varg</option></select></label>
+      <label>Bike<select id="fb"><option>Sur-Ron Light Bee X 2027</option><option>Sur-Ron Ultra Bee 2026</option><option>Sur-Ron Hyper Bee 2026</option><option>Talaria XXX 2026</option><option>Talaria Sting R MX5</option><option>E Ride Pro SR 2026</option><option>E Ride Pro SS 2.0</option><option>Stark Varg</option></select></label>
       <label>Colour<select id="fc"></select></label>
       <label>Quantity<input id="fq" type="number" min="1" value="1"></label>
       <label class="full">Message<textarea id="fm" placeholder="Delivery town, questions, trade-in…"></textarea></label>
@@ -759,6 +759,30 @@ const products={
    "Safety":[["Road legal","No — off-road use only"]],
    "Colours":[["Available colours","Black"]]
   }
+ },
+ "hyper-bee":{
+  name:"Sur-Ron Hyper Bee 2026",tag:"Youth bike",price:"£700",wimg:["hb-box","Paperwork, tool pouch, lanyard kill switches and parental remote"],
+  sub:"Premium replica · 5 kW · 50.4V 25Ah · for young riders up to 55 kg · off-road only",
+  rep:"This is a premium replica of the Sur-Ron Hyper Bee, not an official Sur-Ron product. Off-road use only, always with adult supervision.",
+  colours:[
+   {id:"teal-pink",name:"Teal-pink",bg:"linear-gradient(135deg,#3fe0c8 50%,#c2185b 50%)",photos:[["hb-side","Teal-pink, side view"],["hb-front","Front three-quarter"],["hb-front-left","Fork and frame"],["hb-front-right","Cockpit and fork"],["hb-frame","Frame graphics"],["hb-motor","Motor"],["hb-controller","Controller"],["hb-shock","Rear shock and chain"],["hb-display","Display"],["hb-kill","Magnetic kill-switch lanyard"],["hb-front-wheel","Front wheel"],["hb-front-brake","Front hydraulic brake"],["hb-rear-brake","Rear wheel and brake"],["hb-rear","Rear wheel and chain"],["hb-box","In the box, with parental remote"]]}
+  ],
+  techLead:"A smaller Sur-Ron built for young riders, with safety features for parents.",
+  tech:[
+   {img:"hb-motor",alt:"Finned mid-mounted motor",k:"Motor",h:"5 kW PMSM motor",p:"A permanent-magnet motor with an MTPA/MTPV controller gives smooth, controllable power. Three power levels let a parent start gently and open it up as the rider gains confidence, and there's a reverse mode.",kv:[["5 kW","max power"],["3 levels","+ reverse"],["Regen","braking"]]},
+   {img:"hb-box",alt:"Parental remote and kill-switch lanyards",k:"Safety",h:"Built for parents' peace of mind",p:"A magnetic lanyard cuts the power if the rider falls off, a remote lets a parent switch the bike off from a distance, and a gyroscope cuts power if the bike tips over. Wheelie control helps keep the front down.",kv:[["Remote","power-off"],["Magnetic","kill switch"],["Gyroscope","tilt cut-off"]]},
+   {img:"hb-shock",alt:"Gold coil rear shock",k:"Chassis",h:"Real dirt-bike suspension",p:"An inverted front fork with 170 mm of travel and an adjustable rear shock, hydraulic disc brakes front and rear, and a 50.4V 25Ah battery that charges from 20% to 80% in about 2 hours.",kv:[["170 mm","fork travel"],["39 kg","weight"],["2 h","20–80%"]]}
+  ],
+  prot:["Parental controls","Remote power-off, magnetic kill switch, tilt protection and adjustable power levels."],
+  extra:["Sized for young riders","685 mm seat height (adjustable 665–705 mm), 39 kg weight and a 55 kg rider limit."],
+  specs:{
+   "Power & performance":[["Motor","PMSM with MTPA/MTPV controller"],["Power","2 kW rated / 5 kW max (8 kW version also made)"],["Top speed","Up to 40 mph on the 8 kW version; lower on 5 kW"],["Riding modes","3 power levels + reverse"],["Rider aids","Regenerative braking, wheelie control"]],
+   "Battery & range":[["Battery","50.4V 25Ah lithium-ion"],["Range","Up to 35 miles at about 25 mph (depends on rider weight and terrain)"],["Charging (20–80%)","About 2 hours, sealed magnetic port"]],
+   "Dimensions":[["Dimensions","1,500 × 680 × 885 mm"],["Wheelbase","1,035 mm"],["Seat height","685 mm (adjustable 665–705 mm)"],["Ground clearance","240–260 mm"],["Weight","39 kg (86 lb)"],["Max rider load","55 kg (121 lb)"]],
+   "Chassis":[["Wheels","14-inch front / 12-inch rear"],["Tyres","60/100-14 front, 70/100-12 rear"],["Front suspension","Inverted fork, 170 mm travel"],["Rear suspension","Adjustable shock"],["Brakes","Hydraulic discs front and rear"]],
+   "Safety":[["Kill switch","Magnetic lanyard"],["Parental remote","Remote power-off"],["Tilt protection","Gyroscope"],["Road legal","No — off-road use only, with adult supervision"]],
+   "Colours":[["Available colours","Teal-pink"]]
+  }
  }
 };
 let P=null,cur=null,idx=0,qty=1,tab=null,showAll=false;
@@ -830,6 +854,7 @@ const brands={surron:"Sur-Ron",talaria:"Talaria",eridepro:"E Ride Pro",stark:"St
 const cards=[
  {key:"light-bee-x",brand:"surron",price:1000,img:"purple-side",tag:"New 2027",sub:"Premium replica · 10 kW · 50 mph · 72V 35Ah",dots:["#6f7d2a","#4b2a8f","#f2f2f2","#111113","#1f4f9e"]},
  {key:"ultra-bee",brand:"surron",price:1500,img:"ub-custom-side",tag:"New 2026",sub:"Premium replica · 24.5 kW Turbo · 59 mph · 74V 60Ah",dots:["#111113","linear-gradient(135deg,#29c6ff,#b84dff,#ff4fa3)","linear-gradient(135deg,#f2c400 50%,#111 50%)","linear-gradient(135deg,#7b2cff,#ff2fb3)","linear-gradient(135deg,#2a5bff 33%,#a238ff 33% 66%,#555 66%)"]},
+ {key:"hyper-bee",brand:"surron",price:700,img:"hb-side",tag:"Youth bike",sub:"Premium replica · 5 kW · 14/12-inch wheels · parental remote",dots:["linear-gradient(135deg,#3fe0c8 50%,#c2185b 50%)"]},
  {key:"talaria-xxx",brand:"talaria",price:1000,img:"tx-side",tag:"New 2026",sub:"Premium replica · IPM motor · 60V 40Ah · 125 lb",dots:["#111113"]},
  {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#222 50%,#2a5bff 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
  {key:"eride-pro-sr",brand:"eridepro",price:1500,img:"er-side",tag:"New 2026",sub:"Premium replica · 25 kW peak · 70 mph · 72V 50Ah",dots:["#8a2be2"]},
