@@ -78,7 +78,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     <div class="dd" data-sec="ebikes"><button class="ddb" aria-expanded="false">E-bikes <span class="chev"></span></button>
       <div class="sub wide">
         <div><a class="gh" href="#surron">Sur-Ron</a><a href="#light-bee-x">Light Bee X 2027 <small>£1,000</small></a><a href="#ultra-bee">Ultra Bee 2026 <small>£1,500</small></a></div>
-        <div><a class="gh" href="#talaria">Talaria</a><a href="#talaria-xxx">Talaria XXX 2026 <small>£1,000</small></a><a href="#sting-r-mx5">Talaria Sting R MX5 <small>£1,300</small></a><a class="gh" href="#stark">Stark</a><a href="#stark-varg">Stark Varg <small>£2,500</small></a><a class="gh" href="#eridepro">E Ride Pro</a><a href="#eride-pro-sr">E Ride Pro SR 2026 <small>£1,500</small></a></div>
+        <div><a class="gh" href="#talaria">Talaria</a><a href="#talaria-xxx">Talaria XXX 2026 <small>£1,000</small></a><a href="#sting-r-mx5">Talaria Sting R MX5 <small>£1,300</small></a><a class="gh" href="#stark">Stark</a><a href="#stark-varg">Stark Varg <small>£2,500</small></a><a class="gh" href="#eridepro">E Ride Pro</a><a href="#eride-pro-sr">E Ride Pro SR 2026 <small>£1,500</small></a><a href="#eride-pro-ss">E Ride Pro SS 2.0 <small>£1,200</small></a></div>
         <a class="all" href="#ebikes">See all e-bikes →</a>
       </div></div>
     <a href="#about">About us</a>
@@ -520,7 +520,7 @@ textarea{min-height:110px;resize:vertical}
       <label>Name<input id="fn" required autocomplete="name"></label>
       <label>Phone<input id="fp" type="tel" required autocomplete="tel"></label>
       <label>Email<input id="fe" type="email" autocomplete="email"></label>
-      <label>Bike<select id="fb"><option>Sur-Ron Light Bee X 2027</option><option>Sur-Ron Ultra Bee 2026</option><option>Talaria XXX 2026</option><option>Talaria Sting R MX5</option><option>E Ride Pro SR 2026</option><option>Stark Varg</option></select></label>
+      <label>Bike<select id="fb"><option>Sur-Ron Light Bee X 2027</option><option>Sur-Ron Ultra Bee 2026</option><option>Talaria XXX 2026</option><option>Talaria Sting R MX5</option><option>E Ride Pro SR 2026</option><option>E Ride Pro SS 2.0</option><option>Stark Varg</option></select></label>
       <label>Colour<select id="fc"></select></label>
       <label>Quantity<input id="fq" type="number" min="1" value="1"></label>
       <label class="full">Message<textarea id="fm" placeholder="Delivery town, questions, trade-in…"></textarea></label>
@@ -730,6 +730,30 @@ const products={
    "Dimensions":[["Kerb weight","MX: 118 kg · EX: 120 kg"],["Length","2,171 mm (85.5 in)"],["Width","821 mm (32.3 in)"],["Height","1,274 mm (50.1 in)"],["Wheelbase","1,488 mm (58.6 in)"],["Seat height","MX: 948 mm · EX: 990 mm"],["Ground clearance","MX: 338 mm · EX: 355 mm"]],
    "Colours":[["Available colours","Black-gold, White-orange, Red, Grey"]]
   }
+ },
+ "eride-pro-ss":{
+  name:"E Ride Pro SS 2.0",tag:"New",price:"£1,200",wimg:["ss-front-light","E Ride Pro SS 2.0 with its charger"],
+  sub:"Premium replica · 12 kW peak · 72V 40Ah · off-road only",
+  rep:"This is a premium replica of the E Ride Pro SS 2.0, not an official E Ride Pro product. Not road legal: off-road use only.",
+  colours:[
+   {id:"black",name:"Black",bg:"#111113",photos:[["ss-side","Black, side view"],["ss-front","Front three-quarter"],["ss-front-light","Front with headlight on and charger"],["ss-headlight","LED headlight and front plate"],["ss-display","Colour display"],["ss-switch","Riding mode switch"],["ss-tank","Battery cover and USB charging port"],["ss-controller","Controller"],["ss-shock","Adjustable rear shock"],["ss-shock-2","Rear shock, 450 lb spring"],["ss-front-wheel","Front wheel and fork"],["ss-front-brake","Front brake"],["ss-rear-brake","Rear wheel and brake"],["ss-chain","Rear wheel and chain"],["ss-chain-2","Swingarm and sprocket"]]}
+  ],
+  techLead:"Motor, controller, battery and suspension of the SS 2.0.",
+  tech:[
+   {img:"ss-controller",alt:"Finned controller housing",k:"Motor & controller",h:"12 kW peak power",p:"The motor is rated at 5 kW and peaks at 12 kW, taking the bike from 0 to 30 mph in 2.36 seconds and on to a 55 mph top speed. A finned controller keeps power delivery smooth, with Eco and Sport modes on the bars.",kv:[["12 kW","peak power"],["2.36 s","0–30 mph"],["55 mph","top speed"]]},
+   {img:"ss-tank",alt:"Battery cover with USB charging port",k:"Battery",h:"72V 40Ah swappable battery",p:"A 2,880 Wh Samsung-cell pack gives 50+ miles at 25 mph, or 90+ miles at 15 mph. It is swappable, charges from 20% to 90% in about 2 hours, and there's a USB port on top to charge your phone.",kv:[["2,880 Wh","capacity"],["50+ mi","at 25 mph"],["2 h","20–90%"]]},
+   {img:"ss-shock",alt:"Black coil-over rear shock",k:"Suspension",h:"Adjustable sport suspension",p:"An adjustable coil-over rear shock and upside-down front fork soak up rough trails. The bike weighs 152 lb and carries riders up to 300 lb.",kv:[["Adjustable","suspension"],["152 lb","weight"],["300 lb","weight limit"]]}
+  ],
+  prot:["Rider display","Colour screen showing speed, riding mode, battery level, trip and total distance, plus a USB charging port."],
+  extra:["Bright LED lighting","Wide LED light bar on the front plate for riding at dusk."],
+  specs:{
+   "Performance":[["0–30 mph","2.36 seconds"],["Top speed","55 mph"],["Range","50+ miles at 25 mph · 90+ miles at 15 mph (depends on terrain and speed)"]],
+   "Power system":[["Motor power","5 kW rated / 12 kW peak"],["Battery","72V 40Ah (2,880 Wh), Samsung cells, swappable lithium"],["Charging time (20–90%)","2 hours"]],
+   "Wheels & tyres":[["Option 1","19-inch / 19-inch (front 2.75-19, rear 2.75-19)"],["Option 2","19-inch / 18-inch (front 2.75-19, rear 3.0-18)"]],
+   "Chassis":[["Suspension","Adjustable sport suspension"],["Weight","152 lb"],["Weight limit","300 lb"],["Seat height","830 mm (32.68 in)"]],
+   "Safety":[["Road legal","No — off-road use only"]],
+   "Colours":[["Available colours","Black"]]
+  }
  }
 };
 let P=null,cur=null,idx=0,qty=1,tab=null,showAll=false;
@@ -803,6 +827,7 @@ const cards=[
  {key:"talaria-xxx",brand:"talaria",price:1000,img:"tx-side",tag:"New 2026",sub:"Premium replica · IPM motor · 60V 40Ah · 125 lb",dots:["#111113"]},
  {key:"sting-r-mx5",brand:"talaria",price:1300,img:"sr-black-side",tag:"New",sub:"Premium replica · 13.4 kW peak · 500 Nm · 72V 40Ah",dots:["linear-gradient(135deg,#111 50%,#555 50%)","linear-gradient(135deg,#222 50%,#2a5bff 50%)","linear-gradient(135deg,#ff7a00 50%,#111 50%)"]},
  {key:"eride-pro-sr",brand:"eridepro",price:1500,img:"er-side",tag:"New 2026",sub:"Premium replica · 25 kW peak · 70 mph · 72V 50Ah",dots:["#8a2be2"]},
+ {key:"eride-pro-ss",brand:"eridepro",price:1200,img:"ss-side",tag:"New",sub:"Premium replica · 12 kW peak · 55 mph · 72V 40Ah",dots:["#111113"]},
  {key:"stark-varg",brand:"stark",price:2500,img:"sv-bg-side",tag:"Top of the range",sub:"Premium replica · up to 60 kW · 938 Nm at the wheel · 7.2 kWh",dots:["linear-gradient(135deg,#111 50%,#e0a200 50%)","linear-gradient(135deg,#f2f2f2 50%,#ff6a00 50%)","#d81f1f","#7d8487"]}
 ];
 const featured=["ultra-bee","stark-varg","light-bee-x"];
