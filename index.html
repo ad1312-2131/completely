@@ -923,14 +923,14 @@ const reviews=[
  {img:"review-10.jpg",bike:"ultra-bee",text:"I love it, everything works well!"},
  {img:"review-9.jpg",bike:"ultra-bee",text:"Good bike, quick and easy response time and delivery. Very good customer service, always keeping you up to date. Will be buying again, thank you."},
  {img:"review-8.jpg",bike:"ultra-bee",text:"Everything was good and communication was very good. I will definitely be back. It did take longer than the agreed time, which is the only thing I'm upset about, but overall I'm happy with the outcome, and they also have very good after-sales communication."},
- {img:"review-7.jpg",bike:"",text:"10/10 service. Would definitely recommend and will be purchasing again."},
+ {img:"review-7.jpg",bike:"",where:"Ordered from the UK",text:"10/10 service. Would definitely recommend and will be purchasing again."},
  {img:"review-6.jpg",bike:"light-bee-x",text:"Thanks for this amazing Sur-Ron LBX. Shipping was super clean and the support team was very responsive. I received this diamond in just 8 days."},
  {img:"review-5.jpg",bike:"light-bee-x",text:"Amazing bike. It arrived in France in 12 days and the whole process was smooth. Will order again."},
  {img:"review-4.jpg",bike:"light-bee-x",text:"Absolutely outstanding experience! I honestly couldn't be happier with my experience purchasing my e-bike from this company. From start to finish, their communication was excellent."},
  {img:"review-3.jpg",bike:"light-bee-x",text:"Great bike with lots of power. Be careful with Sport mode: there's a lot of torque, so get used to the bike first before using it in Sport."},
  {img:"review-2.jpg",bike:"talaria-xxx",text:"I've rode this bike for 1300 miles and no issues. Really great bike with good range to ride all day and a good top speed. Plus the new linkage compared to the regular XXX is a huge upgrade. Buy this bike, it's awesome."}
 ];
-const revCard=r=>{const p=products[r.bike];return `<figure class="slide" style="margin:0"><div class="ph"><img src="img/${esc(r.img)}" alt="Customer photo of their new bike${p?": "+esc(p.name):""}" loading="lazy"></div><blockquote>“${esc(r.text)}”</blockquote><figcaption>${p?`<a href="#${r.bike}">${esc(p.name)} →</a>`:"<a href=\"#ebikes\">Browse e-bikes →</a>"}<span>Customer review</span></figcaption></figure>`};
+const revCard=r=>{const p=products[r.bike];return `<figure class="slide" style="margin:0"><div class="ph"><img src="img/${esc(r.img)}" alt="Customer photo of their new bike${p?": "+esc(p.name):""}" loading="lazy"></div><blockquote>“${esc(r.text)}”</blockquote><figcaption>${p?`<a href="#${r.bike}">${esc(p.name)} →</a>`:"<a href=\"#ebikes\">Browse e-bikes →</a>"}<span>${r.where?esc(r.where):"Customer review"}</span></figcaption></figure>`};
 function load(key){
   P=products[key];
   $("ptag").textContent=P.tag;$("pname").textContent=P.name;$("psub").textContent=P.sub;$("pprice").textContent=P.price;$("prep").textContent=P.rep;
