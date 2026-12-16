@@ -308,6 +308,13 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 .slide figcaption a{color:var(--red);font-weight:700;text-decoration:none}
 .slide figcaption span{color:var(--mute)}
 .slide .ph{aspect-ratio:4/3}
+.ph.multi{position:relative}
+.mi{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mi::-webkit-scrollbar{display:none}
+.mi img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.md{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
+.md button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.md button[aria-current]{background:#ff2a2a;width:20px;border-radius:5px}
 .preview{margin-top:40px}
 .slide.sold .ph{aspect-ratio:4/5}
 .slide.sold figcaption{padding:14px 16px}
@@ -919,6 +926,7 @@ function renderSpec(){
 }
 const reviews=[
  {img:"review-1.jpg",bike:"talaria-xxx",text:"Shipping was super fast. Came in one singular week. Nothing was damaged in shipping and was very easy to assemble. Lives up to expectations and is a very fun ride. The rear linkage makes the suspension even better. Some pros are the rear linkage and the seat which is very cushy and comfortable."},
+ {img:["review-15a.jpg","review-15b.jpg","review-15c.jpg"],bike:"ultra-bee",text:"There's nothing to complain about, it's powerful and somehow balanced. There's nothing else at this price 💪👍"},
  {img:"review-14.jpg",bike:"ultra-bee",text:"The process of ordering and getting an e-motor is extremely easy! I bought 3 Ultra Bees from this supplier! My conversation with Completely Motorbikes was amazing, they helped me a lot and gave me all the information I had asked for about the order and delivery of the products! 10/10 experience! I would highly recommend doing business with her!"},
  {img:"review-13.jpg",bike:"ultra-bee",text:"High quality product! Tracking available while in transit."},
  {img:"review-12.jpg",bike:"ultra-bee",text:"The Ultra Bee is one of the baddest e-bikes on the planet."},
@@ -933,7 +941,11 @@ const reviews=[
  {img:"review-3.jpg",bike:"light-bee-x",text:"Great bike with lots of power. Be careful with Sport mode: there's a lot of torque, so get used to the bike first before using it in Sport."},
  {img:"review-2.jpg",bike:"talaria-xxx",text:"I've rode this bike for 1300 miles and no issues. Really great bike with good range to ride all day and a good top speed. Plus the new linkage compared to the regular XXX is a huge upgrade. Buy this bike, it's awesome."}
 ];
-const revCard=r=>{const p=products[r.bike];return `<figure class="slide" style="margin:0"><div class="ph"><img src="img/${esc(r.img)}" alt="Customer photo of their new bike${p?": "+esc(p.name):""}" loading="lazy"></div><blockquote>“${esc(r.text)}”</blockquote><figcaption>${p?`<a href="#${r.bike}">${esc(p.name)} →</a>`:"<a href=\"#ebikes\">Browse e-bikes →</a>"}<span>${r.where?esc(r.where):"Customer review"}</span></figcaption></figure>`};
+const revCard=r=>{const p=products[r.bike];const ims=Array.isArray(r.img)?r.img:[r.img];const alt="Customer photo of their new bike"+(p?": "+esc(p.name):"");
+  const ph=ims.length>1?`<div class="ph multi"><div class="mi">${ims.map((m,i)=>`<img src="img/${esc(m)}" alt="${alt} (${i+1} of ${ims.length})" loading="lazy">`).join("")}</div><div class="md">${ims.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}"${i?"":' aria-current="true"'}></button>`).join("")}</div></div>`:`<div class="ph"><img src="img/${esc(ims[0])}" alt="${alt}" loading="lazy"></div>`;
+  return `<figure class="slide" style="margin:0">${ph}<blockquote>“${esc(r.text)}”</blockquote><figcaption>${p?`<a href="#${r.bike}">${esc(p.name)} →</a>`:"<a href=\"#ebikes\">Browse e-bikes →</a>"}<span>${r.where?esc(r.where):"Customer review"}</span></figcaption></figure>`};
+document.addEventListener("scroll",e=>{const m=e.target;if(!m.classList||!m.classList.contains("mi"))return;const k=Math.round(m.scrollLeft/m.clientWidth);[...m.nextElementSibling.children].forEach((d,i)=>d.toggleAttribute("aria-current",i===k))},true);
+document.addEventListener("click",e=>{const d=e.target.closest(".md button");if(!d)return;const md=d.parentElement,m=md.previousElementSibling;m.scrollTo({left:[...md.children].indexOf(d)*m.clientWidth,behavior:"smooth"})});
 function load(key){
   P=products[key];
   $("ptag").textContent=P.tag;$("pname").textContent=P.name;$("psub").textContent=P.sub;$("pprice").textContent=P.price;$("prep").textContent=P.rep;
